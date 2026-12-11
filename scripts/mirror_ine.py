@@ -102,24 +102,45 @@ def secciones():
     ids = [c['id'] for c in cols.get('collections', [])]
     yrs = sorted({int(m.group(1)) for i in ids for m in [re.search(r'Secciones_(\d{4})$', i)] if m}, reverse=True)
     layers = [i for i in ids if i.endswith('SU.VectorStatisticalUnit')] + [i for i in ids for y in yrs[:2] if i.endswith('Secciones_%d' % y)]
+    tiles = []
+    for zona in ([-9.5, 35.0, 4.5, 44.0], [-18.3, 27.5, -13.3, 29.5]):   # península, Baleares, Ceuta y Melilla; Canarias
+        x = zona[0]
+        while x < zona[2]:
+            y = zona[1]
+            while y < zona[3]:
+                tiles.append([x, y, min(x + 1, zona[2]), min(y + 1, zona[3])])
+                y += 1
+            x += 1
     for lay in layers:
-        feats, si, lim = [], 0, 2000
-        while True:
-            url = '%s/%s/items?f=json&limit=%d&startIndex=%d' % (GEOS, lay, lim, si)
-            try:
-                st, raw = fetch(url)
-                j = json.loads(raw)
-            except Exception as e:
-                INDEX['errores'].append({'url': url, 'error': str(e)})
-                feats = None
-                break
-            fs = j.get('features') or []
-            feats += fs
-            si += len(fs)
-            print(lay, si, j.get('numberMatched'), flush=True)
-            if not fs or (j.get('numberMatched') is not None and si >= j['numberMatched']):
-                break
-            time.sleep(0.5)
+        seen, feats, fallos = set(), [], 0
+        for tb in tiles:
+            si, lim = 0, 2000
+            while True:
+                url = '%s/%s/items?f=json&limit=%d&startIndex=%d&bbox=%s' % (GEOS, lay, lim, si, ','.join('%g' % v for v in tb))
+                try:
+                    st, raw = fetch(url)
+                    j = json.loads(raw)
+                except Exception as e:
+                    INDEX['errores'].append({'url': url, 'error': str(e)})
+                    fallos += 1
+                    break
+                fs = j.get('features') or []
+                for f in fs:
+                    pr = f.get('properties') or {}
+                    cid = pr.get('CUSEC') or f.get('id')
+                    if cid in seen:
+                        continue
+                    seen.add(cid)
+                    feats.append(f)
+                si += len(fs)
+                if not fs or (j.get('numberMatched') is not None and si >= j['numberMatched']):
+                    break
+                time.sleep(0.3)
+            time.sleep(0.3)
+        print(lay, len(feats), 'secciones;', fallos, 'cuadrículas con fallo', flush=True)
+        if fallos:
+            INDEX['errores'].append({'capa': lay, 'aviso': '%d cuadrículas no se descargaron: la capa queda incompleta y no se publica' % fallos})
+            continue
         if not feats:
             continue
         name = lay.split(':')[-1]
