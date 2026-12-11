@@ -122,7 +122,8 @@ async function socio(X){
  var cols=await gsj('https://www.ine.es/geoserver/ogc/features/v1/collections?f=json',60000);var years=[];if(cols&&cols.collections)cols.collections.forEach(function(c){var m=c.id.match(/Secciones_(\d{4})$/);if(m)years.push(+m[1]);});
  var lon=X.lon,lat=X.lat,e=0.002;
  var cur=await gsj(GS+'WMS_INE_SECCIONES_G01:SU.VectorStatisticalUnit/items?f=json&limit=200&bbox='+(lon-e)+','+(lat-e)+','+(lon+e)+','+(lat+e),60000);
- var sec0=cur&&cur.features?cur.features.find(function(f){return pip([lon,lat],f.geometry);}):null;
+ var esSec=function(f){var p=f.properties||{};return p.TIPO!=='DISTRITO'&&p.CSEC!=='000';};
+ var sec0=cur&&cur.features?cur.features.find(function(f){return esSec(f)&&pip([lon,lat],f.geometry);}):null;
  var MUN=cat.codigo_ine_municipio||(sec0&&sec0.properties.CUMUN);
  if(!MUN){lims.push('No se pudo identificar el municipio INE de la parcela: no se incluyen datos socioeconómicos.');return {lims:lims,reqs:reqs};}
  var P=MUN.slice(0,2),Tp=PT[P];if(!Tp){lims.push('Provincia '+P+' sin tablas INE mapeadas.');return {lims:lims,reqs:reqs};}
@@ -142,6 +143,7 @@ async function socio(X){
  var bb=[lon,lat,lon,lat];X.bands.forEach(function(b){var a=gbox(b.f.geometry);bb=[Math.min(bb[0],a[0]),Math.min(bb[1],a[1]),Math.max(bb[2],a[2]),Math.max(bb[3],a[3])];});
  X.log('   seccionado censal INE ('+layer.replace('SU.VectorStatisticalUnit','vigente')+') en el ámbito de las isócronas…');
  var feats=[],si=0,tot=null;for(var pg=0;pg<10;pg++){var sj=await gsj(GS+'WMS_INE_SECCIONES_G01:'+layer+'/items?f=json&limit=10000&startIndex='+si+'&bbox='+bb.join(','),240000);if(!sj||!sj.features)break;feats=feats.concat(sj.features);tot=sj.numberMatched;si+=sj.features.length;if(!sj.features.length||tot==null||si>=tot)break;}
+ var nDis=feats.length;feats=feats.filter(esSec);nDis-=feats.length;
  if(!feats.length)lims.push('El servicio de seccionado censal del INE no respondió: no se calcula la población por isócrona.');
  var secP=feats.find(function(f){return pip([lon,lat],f.geometry);})||sec0;var SEC=secP?secP.properties.CUSEC:null,DIS=SEC?SEC.slice(0,7):null;
  if(SEC)X.log('   sección censal de la parcela: '+SEC);
