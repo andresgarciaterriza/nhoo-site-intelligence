@@ -23,6 +23,12 @@ AD = [17338, 274520, 366830, 366831, 366832, 366833, 391401]          # ADRH dem
 RT = [284048, 284052]                                                 # ADRH renta (tv=482)
 AGES = [(360, 15654), (360, 15655), (360, 15656), (360, 15070), (357, 15071), (360, 15665), (360, 15661)]
 
+def write_gz(path, raw):
+    # gzip determinista (sin fecha ni nombre): un dato que no cambia no crea un archivo nuevo en el historial
+    with open(path, 'wb') as f:
+        with gzip.GzipFile(filename='', mode='wb', fileobj=f, compresslevel=9, mtime=0) as g:
+            g.write(raw)
+
 def key(path):
     return re.sub(r'[^A-Za-z0-9_\-]', '_', path.replace('?', '__').replace('&', '__').replace(':', '-').replace('=', '_').replace('/', '_'))
 
@@ -56,8 +62,7 @@ def save_tempus(path):
         return None
     k = key(path)
     os.makedirs(os.path.join(OUT, 'tempus'), exist_ok=True)
-    with gzip.open(os.path.join(OUT, 'tempus', k + '.json.gz'), 'wb', compresslevel=9) as f:
-        f.write(raw)
+    write_gz(os.path.join(OUT, 'tempus', k + '.json.gz'), raw)
     INDEX['tempus'][k] = {'url': url, 'http': st, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'consultado_utc': t}
     time.sleep(0.4)
     try:
@@ -97,8 +102,7 @@ def secciones():
         INDEX['errores'].append({'url': GEOS, 'error': str(e)})
         return
     os.makedirs(os.path.join(OUT, 'secciones'), exist_ok=True)
-    with gzip.open(os.path.join(OUT, 'secciones', 'collections.json.gz'), 'wb') as f:
-        f.write(raw)
+    write_gz(os.path.join(OUT, 'secciones', 'collections.json.gz'), raw)
     ids = [c['id'] for c in cols.get('collections', [])]
     yrs = sorted({int(m.group(1)) for i in ids for m in [re.search(r'Secciones_(\d{4})$', i)] if m}, reverse=True)
     layers = [i for i in ids if i.endswith('SU.VectorStatisticalUnit')] + [i for i in ids for y in yrs[:2] if i.endswith('Secciones_%d' % y)]
@@ -163,8 +167,7 @@ def secciones():
                 walk(f['geometry']['coordinates'])
             bb[p] = [min(xs), min(ys), max(xs), max(ys)]
             raw = json.dumps({'type': 'FeatureCollection', 'features': fs}, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-            with gzip.open(os.path.join(d, p + '.geojson.gz'), 'wb', compresslevel=9) as fo:
-                fo.write(raw)
+            write_gz(os.path.join(d, p + '.geojson.gz'), raw)
         INDEX['secciones'][name] = {'capa': lay, 'url': '%s/%s/items' % (GEOS, lay), 'consultado_utc': t, 'secciones': len(feats), 'bbox_provincias': bb}
 
 def main():

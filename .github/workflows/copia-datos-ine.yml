@@ -40,7 +40,7 @@ jobs:
           echo "SSL_CERT_FILE=$PWD/bundle.pem" >> $GITHUB_ENV
       - name: Descargar datos del INE
         env:
-          PROVINCIAS: ${{ github.event_name == 'push' && '17,28' || github.event.inputs.provincias }}
+          PROVINCIAS: ${{ github.event.inputs.provincias }}
         run: python scripts/mirror_ine.py
       - name: Guardar la copia en la rama datos-ine
         run: |
