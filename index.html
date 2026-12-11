@@ -97,7 +97,10 @@ function mask(g){var a=gbox(g),kx=Math.cos((a[1]+a[3])/2*Math.PI/180),sw=Math.ma
 async function socio(X){
  var RC=X.RC,reqs=[],lims=[],out={},T0=Date.now();var US=X.usos||['retail','hotel','pbsa','senior','living','oficinas','logistica'],has=function(u){return US.indexOf(u)>=0;};
  var PC=function(k,cat){var r=0,f=false;if(!X.poi||!X.poi.res)return null;Object.keys(X.poi.res).forEach(function(u){var c=X.poi.res[u].recuento_por_isocrona&&X.poi.res[u].recuento_por_isocrona[k];if(c&&c[cat]!=null){r+=c[cat];}if(c)f=true;});return f?r:null;};
- async function ij(path,ms){var url=INE+path,last=null;for(var k=0;k<3;k++){try{var q=await get(url,null,ms||120000);var tx=await q.b.text();var j=null;try{j=JSON.parse(tx);}catch(e){}reqs.push(q.req);
+ var usedMirror=0;INE_DIRECT_OK=null;GS_DIRECT_OK=null;
+ async function ij(path,ms){if(INE_DIRECT_OK!==false){var r0=await ijD(path,ms);if(r0.j||!/Failed to fetch|NetworkError|Load failed|sin respuesta/i.test(String(r0.status))){if(r0.j)INE_DIRECT_OK=true;return r0;}if(INE_DIRECT_OK===null)INE_DIRECT_OK=false;}
+  var mr=await ineMirror(path);if(mr){reqs.push(mr.req);usedMirror++;return {j:mr.j,mirror:true};}return {j:null,status:INE_DIRECT_OK===false?'INE no accesible desde el navegador y dato no incluido en la copia automática':'sin respuesta'};}
+ async function ijD(path,ms){var url=INE+path,last=null;for(var k=0;k<3;k++){try{var q=await get(url,null,ms||120000);var tx=await q.b.text();var j=null;try{j=JSON.parse(tx);}catch(e){}reqs.push(q.req);
    if(j&&!Array.isArray(j)&&j.status){q.req.estado=j.status;return {j:null,status:j.status};}if(j!==null)return {j:j};last='HTTP '+q.req.http;if(q.req.http===500||q.req.http===404)break;}catch(e){last=e.message;}await sleep(1500*(k+1));}return {j:null,status:last||'sin respuesta'};}
  function per(d){var p=d.FK_Periodo;return String(d.Anyo)+(p>=1&&p<=12?'-'+String(p).padStart(2,'0'):(p>=19&&p<=22?'-T'+(p-18):''));}
  function ser(arr){return (arr||[]).map(function(s){return {serie:String(s.Nombre).replace(/\.\s*$/,'').trim(),cod:s.COD,datos:(s.Data||[]).filter(function(d){return d.Valor!=null||d.Secreto;}).map(function(d){var o={periodo:per(d),valor:d.Valor==null?null:d.Valor};if(d.Secreto)o.secreto=true;if(d.Notas&&d.Notas.length)o.notas=d.Notas.map(function(n){return n.texto;});return o;})};});}
@@ -114,7 +117,8 @@ async function socio(X){
   cat={provincia:tg('np'),municipio:tg('nm'),codigo_ine_municipio:tg('cp',lo)&&tg('cm',lo)?String(tg('cp',lo)).padStart(2,'0')+String(tg('cm',lo)).padStart(3,'0'):null,uso_principal:tg('luso'),superficie_construida_m2:tg('sfc')?+tg('sfc'):null,anio_construccion:tg('ant')?+tg('ant'):null,coeficiente_participacion:tg('cpt'),inmuebles_en_parcela:(dx.match(/<rcdnp>/g)||[]).length||null,clase:tg('cn')};}catch(e){lims.push('Catastro (datos descriptivos) no respondió: '+e.message);}
  // Seccionado: capa vigente para la ubicación
  var GS='https://www.ine.es/geoserver/ogc/features/v1/collections/';
- async function gsj(url,ms){for(var k=0;k<3;k++){try{var q=await get(url,null,ms||120000);reqs.push(q.req);if(q.req.http===200)return JSON.parse(await q.b.text());}catch(e){}await sleep(2000*(k+1));}return null;}
+ async function gsj(url,ms){if(GS_DIRECT_OK!==false){for(var k=0;k<3;k++){try{var q=await get(url,null,ms||120000);reqs.push(q.req);if(q.req.http===200){GS_DIRECT_OK=true;return JSON.parse(await q.b.text());}}catch(e){if(GS_DIRECT_OK===null&&/Failed to fetch|NetworkError|Load failed/i.test(e.message)){GS_DIRECT_OK=false;break;}}await sleep(2000*(k+1));}}
+  if(GS_DIRECT_OK===false){var gm=await gsMirror(url,reqs);if(gm)usedMirror++;return gm;}return null;}
  var cols=await gsj('https://www.ine.es/geoserver/ogc/features/v1/collections?f=json',60000);var years=[];if(cols&&cols.collections)cols.collections.forEach(function(c){var m=c.id.match(/Secciones_(\d{4})$/);if(m)years.push(+m[1]);});
  var lon=X.lon,lat=X.lat,e=0.002;
  var cur=await gsj(GS+'WMS_INE_SECCIONES_G01:SU.VectorStatisticalUnit/items?f=json&limit=200&bbox='+(lon-e)+','+(lat-e)+','+(lon+e)+','+(lat+e),60000);
@@ -132,6 +136,7 @@ async function socio(X){
  X.log('   municipio INE '+MUN+' ('+mv.nombre+')');
  // Censo: año de referencia para elegir el seccionado coherente
  var cpop=await tab(Tp[6],['19:'+mv.id],0,NT[6]);var cy=null;cpop.series.forEach(function(s){s.datos.forEach(function(d){var y=+String(d.periodo).slice(0,4);if(d.valor!=null&&(!cy||y>cy))cy=y;});});
+ if(!cy&&usedMirror){var ixc=await midx();if(ixc&&ixc.provincias&&ixc.provincias[P]&&ixc.provincias[P].censo_anio)cy=ixc.provincias[P].censo_anio;}
  var layer=(cy&&years.indexOf(cy)>=0)?'Secciones_'+cy:'SU.VectorStatisticalUnit';
  // Secciones del ámbito de todas las isócronas
  var bb=[lon,lat,lon,lat];X.bands.forEach(function(b){var a=gbox(b.f.geometry);bb=[Math.min(bb[0],a[0]),Math.min(bb[1],a[1]),Math.max(bb[2],a[2]),Math.max(bb[3],a[3])];});
@@ -286,6 +291,7 @@ async function socio(X){
  var csv='\ufeff'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(';');}).join('\r\n');
  await X.addFile(RC+'_indicadores_clave.csv',csv,{tipo:'tabla de indicadores (separador punto y coma, decimales con coma, UTF-8)',fuente:'INE y estimación por isócrona'});
  await X.addFile(RC+'_comparables_alquiler_PLANTILLA.csv','\ufeff'+['fuente;url;fecha_consulta;tipo_dato (anuncio/contrato/tasacion/operador);direccion;lat;lon;distancia_parcela_m;tipologia (piso/unifamiliar/estudio/habitacion/PBSA/coliving);superficie_m2;dormitorios;renta_mes_eur;eur_m2_mes;amueblado (si/no);gastos_incluidos (si/no);estado (publicado/firmado/verificado);verificado_por;notas'].join('\r\n')+'\r\n',{tipo:'plantilla para comparables de alquiler recientes y contrastados (a rellenar por el equipo)',nota:'SERPAVI es un dato tributario con retraso; los comparables recientes deben añadirse y verificarse aparte. Un anuncio no es una renta lograda.'});
+ if(usedMirror){var ixm=await midx();lims.push('El INE no permite la consulta directa desde el navegador: '+usedMirror+' consultas se han resuelto con la copia automática de datos oficiales del INE (GitHub, rama datos-ine, descarga del '+String(ixm&&ixm.generado_utc||'').slice(0,10)+'). Son las respuestas originales del INE sin modificar; cada petición lleva su URL original, fecha y SHA-256. Las tablas que no están en la copia (detalle de distrito y sección, turismo, vivienda, contexto) no se incluyen.');}
  X.log('   datos de mercado listos: '+rows.length+' indicadores, '+secFeat.length+' secciones, '+reqs.length+' consultas, '+Math.round((Date.now()-T0)/1000)+' s');
  return {lims:lims,reqs:reqs,ISO:ISO,DEM:DEM,MUN:MUN,SEC:SEC,muni:mv.nombre,mvId:mv.id,detMun:M,detSec:S,muniSum:muniSum,tur:res,cat:cat,SF:SF,SD:SD,secY:secY,layer:layer,spv:!!SPV,ccId:ccId,pvId:pvId};
 }
@@ -392,6 +398,28 @@ function utm30inv(x,y){var a=6378137,f=1/298.257222101,e2=f*(2-f),ep2=e2/(1-e2),
 function ptsIn(g,N){var a=gbox(g),k=Math.cos((a[1]+a[3])/2*Math.PI/180),w=(a[2]-a[0])*k,h=a[3]-a[1],nx=Math.max(4,Math.ceil(Math.sqrt(N*w/(h||1e-9)))),ny=Math.max(4,Math.ceil(N/nx)),o=[];for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){var x=a[0]+(i+0.5)*(a[2]-a[0])/nx,y=a[1]+(j+0.5)*(a[3]-a[1])/ny;if(pip([x,y],g))o.push([x,y]);}if(!o.length){o.push([(a[0]+a[2])/2,(a[1]+a[3])/2]);}return o;}
 function frameAround(g,minM){var a=gbox(g),cx=(a[0]+a[2])/2,cy=(a[1]+a[3])/2,K=Math.cos(cy*Math.PI/180),W2=1400,H2=1050,span=Math.max((a[2]-a[0])*111320*K*3,(a[3]-a[1])*110574*3,minM),mpp=span/W2,dlon=W2*mpp/(111320*K),dlat=H2*mpp/110574,fb=[cx-dlon/2,cy-dlat/2,cx+dlon/2,cy+dlat/2];return {b:fb,dlon:dlon,dlat:dlat,mpp:mpp,P:function(pt){return [(pt[0]-fb[0])/dlon*W2,(fb[3]-pt[1])/dlat*H2];}};}
 async function pnoaFrame(F){try{var q=await get('https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX='+F.b[1]+','+F.b[0]+','+F.b[3]+','+F.b[2]+'&WIDTH=1400&HEIGHT=1050&FORMAT=image/jpeg',null,90000);if((q.req.content_type||'').indexOf('image')===0)return {blob:q.b,req:q.req};}catch(e){}return null;}
+
+// ---------- Copia automática de datos del INE (rama datos-ine de GitHub) ----------
+var MIRROR=['https://raw.githubusercontent.com/andresgarciaterriza/nhoo-site-intelligence/datos-ine/data/ine/','https://cdn.jsdelivr.net/gh/andresgarciaterriza/nhoo-site-intelligence@datos-ine/data/ine/'];
+var MC={},MIDX=null,INE_DIRECT_OK=null,GS_DIRECT_OK=null;
+function mkey(path){return path.split('?').join('__').split('&').join('__').split(':').join('-').split('=').join('_').split('/').join('_').replace(/[^A-Za-z0-9_\-]/g,'_');}
+async function mget(rel){if(MC[rel]!==undefined)return MC[rel];var out=null;for(var i=0;i<MIRROR.length&&!out;i++){var t=new Date().toISOString();try{var r=await fetchT(MIRROR[i]+rel,null,180000);if(r.ok){var b=await r.blob();var txt=/\.gz$/.test(rel)?await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).text():await b.text();out={txt:txt,req:{url:MIRROR[i]+rel,metodo:'GET',http:r.status,content_type:r.headers.get('content-type'),bytes_respuesta:b.size,consultado_utc:t,via:'copia automática de datos del INE (GitHub, rama datos-ine)'}};}}catch(e){}}MC[rel]=out;return out;}
+async function midx(){if(MIDX!==null)return MIDX;var m=await mget('index.json');try{MIDX=m?JSON.parse(m.txt):false;}catch(e){MIDX=false;}return MIDX;}
+async function ineMirror(path){var idx=await midx();if(!idx||!idx.tempus)return null;var k=mkey(path),meta=idx.tempus[k];
+ if(meta){var m=await mget('tempus/'+k+'.json.gz');if(m){var rq=Object.assign({},m.req,{url_original_ine:meta.url,consultado_ine_utc:meta.consultado_utc,sha256_respuesta_ine:meta.sha256});try{return {j:JSON.parse(m.txt),req:rq};}catch(e){}}}
+ var mm=path.match(/^DATOS_TABLA\/(\d+)\?tv=(19|846|847):(\d+)(?:&nult=(\d+))?$/);
+ if(mm){var kf=mkey('DATOS_TABLA/'+mm[1]+'?tip=AM'),mf=idx.tempus[kf];if(mf){var m2=await mget('tempus/'+kf+'.json.gz');if(m2){var all;try{all=m2.arr||(m2.arr=JSON.parse(m2.txt));}catch(e){return null;}var id=+mm[3],n=mm[4]?+mm[4]:0;
+  var sel=all.filter(function(s){return (s.MetaData||[]).some(function(x){return x.Id===id;});}).map(function(s){var c=Object.assign({},s);if(n&&c.Data)c.Data=c.Data.slice().sort(function(a,b){return (a.Anyo-b.Anyo)||(a.FK_Periodo-b.FK_Periodo);}).slice(-n);return c;});
+  return {j:sel,req:Object.assign({},m2.req,{url_original_ine:mf.url,filtro_aplicado:'series con '+mm[2]+':'+mm[3]+(n?', últimos '+n+' periodos':''),consultado_ine_utc:mf.consultado_utc,sha256_respuesta_ine:mf.sha256})};}}}
+ return null;}
+async function gsMirror(url,reqs){var idx=await midx();if(!idx||!idx.secciones)return null;
+ if(/collections\?f=json/.test(url)){var m=await mget('secciones/collections.json.gz');if(m){reqs.push(m.req);try{return JSON.parse(m.txt);}catch(e){}}return null;}
+ var lay=((url.split('collections/')[1]||'').split('/items')[0]).split(':').pop(),L=idx.secciones[lay];if(!L)return null;
+ var qs={};(url.split('?')[1]||'').split('&').forEach(function(x){var p=x.split('=');qs[p[0]]=decodeURIComponent(p[1]||'');});
+ var bb=qs.bbox?qs.bbox.split(',').map(Number):null,si=+(qs.startIndex||0),ov=function(b){return !bb||!(b[0]>bb[2]||b[2]<bb[0]||b[1]>bb[3]||b[3]<bb[1]);};
+ var feats=[],pv=Object.keys(L.bbox_provincias).filter(function(p){return ov(L.bbox_provincias[p]);});
+ for(var i=0;i<pv.length;i++){var m2=await mget('secciones/'+lay+'/'+pv[i]+'.geojson.gz');if(!m2)continue;if(!m2.pushed){reqs.push(Object.assign({},m2.req,{url_original_ine:L.url,consultado_ine_utc:L.consultado_utc}));m2.pushed=1;}var fc;try{fc=m2.fc||(m2.fc=JSON.parse(m2.txt));}catch(e){continue;}fc.features.forEach(function(f){if(ov(gbox(f.geometry)))feats.push(f);});}
+ return {type:'FeatureCollection',features:feats.slice(si),numberMatched:feats.length};}
 
 // ---------- Idescat (Cataluña): ficha municipal EMEX ----------
 var CAT_PROV={'08':1,'17':1,'25':1,'43':1};
