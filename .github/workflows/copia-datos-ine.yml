@@ -1,0 +1,53 @@
+name: Copia de datos oficiales del INE
+on:
+  push:
+    branches: [datos-ine]
+    paths: ['scripts/**', '.github/workflows/copia-datos-ine.yml']
+  workflow_dispatch:
+    inputs:
+      provincias:
+        description: 'Códigos de provincia separados por comas (vacío = todas)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: copia-datos-ine
+  cancel-in-progress: false
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: datos-ine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Completar la cadena de certificados de www.ine.es (el servidor no envía el certificado intermedio)
+        run: |
+          echo | openssl s_client -connect www.ine.es:443 -servername www.ine.es 2>/dev/null | openssl x509 -outform PEM > leaf.pem
+          AIA=$(openssl x509 -in leaf.pem -noout -ext authorityInfoAccess | grep -o 'CA Issuers - URI:[^ ]*' | sed 's/CA Issuers - URI://' | head -1)
+          echo "Intermedio: $AIA"
+          curl -sSL "$AIA" -o inter.bin
+          openssl x509 -inform DER -in inter.bin -outform PEM -out inter.pem 2>/dev/null || openssl x509 -in inter.bin -outform PEM -out inter.pem
+          openssl x509 -in inter.pem -noout -subject -issuer
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > bundle.pem
+          openssl verify -CAfile bundle.pem leaf.pem
+          echo "SSL_CERT_FILE=$PWD/bundle.pem" >> $GITHUB_ENV
+      - name: Descargar datos del INE
+        env:
+          PROVINCIAS: ${{ github.event_name == 'push' && '17,28' || github.event.inputs.provincias }}
+        run: python scripts/mirror_ine.py
+      - name: Guardar la copia en la rama datos-ine
+        run: |
+          git config user.name "copia-datos-ine[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f leaf.pem inter.bin inter.pem bundle.pem
+          git add data
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Copia de datos del INE $(date -u +%Y-%m-%d)"
+          git push origin HEAD:datos-ine
