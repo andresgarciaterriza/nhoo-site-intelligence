@@ -1,0 +1,386 @@
+{
+ "generado_utc": "2026-12-11T09:18:42.204582+00:00",
+ "fuente": "Instituto Nacional de Estadística (INE)",
+ "licencia": "Reutilización de datos del INE con cita de la fuente",
+ "tempus": {
+  "GRUPOS_TABLA_2870": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/2870",
+   "http": 200,
+   "bytes": 78,
+   "sha256": "5d8750f771f65d595a06c94f6cba67d79e28cb0f116254cf829a5d64a71b199b",
+   "consultado_utc": "2026-12-11T09:19:28.249265+00:00"
+  },
+  "VALORES_GRUPOSTABLA_2870_28441": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/VALORES_GRUPOSTABLA/2870/28441",
+   "http": 200,
+   "bytes": 23963,
+   "sha256": "02d9b38f14bd8cb205a56aeb90c3bf1d1ff15f825c65efc0b6f4ea655a5bd1b1",
+   "consultado_utc": "2026-12-11T09:19:29.542706+00:00"
+  },
+  "GRUPOS_TABLA_31024": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/31024",
+   "http": 200,
+   "bytes": 111,
+   "sha256": "592cafb7df9ce59c2884ff20ff2b042554fa3102bf1185e330c2a8494b5e359d",
+   "consultado_utc": "2026-12-11T09:19:31.161669+00:00"
+  },
+  "VALORES_GRUPOSTABLA_31024_91333": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/VALORES_GRUPOSTABLA/31024/91333",
+   "http": 200,
+   "bytes": 122526,
+   "sha256": "4db38cf33085b851a817d5b2bd5f3a902bd8810ef54fd8b823667b2e2f9ae5ba",
+   "consultado_utc": "2026-12-11T09:19:32.344105+00:00"
+  },
+  "GRUPOS_TABLA_69174": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/69174",
+   "http": 200,
+   "bytes": 157,
+   "sha256": "4d48296c218887440d4826d2ff61fd5e54a32685941ffc4bcfc42c17aaf19639",
+   "consultado_utc": "2026-12-11T09:19:34.504932+00:00"
+  },
+  "VALORES_GRUPOSTABLA_69174_143610": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/VALORES_GRUPOSTABLA/69174/143610",
+   "http": 200,
+   "bytes": 92293,
+   "sha256": "b46f0e4a480e0c8c1fa1a13c3be8ac5e870b93515aaef68c4de07067c12855fa",
+   "consultado_utc": "2026-12-11T09:19:35.932187+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-17338__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:17338&nult=1",
+   "http": 200,
+   "bytes": 231929,
+   "sha256": "9928cba19fbdac3b21279a6625fc3e53d9469eacb5f91c43ae62782c294dfc65",
+   "consultado_utc": "2026-12-11T09:19:38.215682+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-274520__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:274520&nult=1",
+   "http": 200,
+   "bytes": 249544,
+   "sha256": "66dd67ad9c683f5399f7ee907f95b1fbad4c00b01f4ceccaa495abc7355d8b4b",
+   "consultado_utc": "2026-12-11T09:19:39.673051+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-366830__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:366830&nult=1",
+   "http": 200,
+   "bytes": 264738,
+   "sha256": "ac54cd14ce025ab5ee6f785c10c3c89d107ca739286a1e7bbc8119ae050306a6",
+   "consultado_utc": "2026-12-11T09:19:42.747269+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-366831__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:366831&nult=1",
+   "http": 200,
+   "bytes": 265762,
+   "sha256": "f641eb2b6440f772cb113d3f13381df44e41df63072df3a6c7ce34653c632c09",
+   "consultado_utc": "2026-12-11T09:19:44.142742+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-366832__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:366832&nult=1",
+   "http": 200,
+   "bytes": 242447,
+   "sha256": "35b0b0b782b1a4e4ca82a09a2a7d37c78480bd9597fa66c48231e3a13f892f76",
+   "consultado_utc": "2026-12-11T09:19:45.545921+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-366833__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:366833&nult=1",
+   "http": 200,
+   "bytes": 257656,
+   "sha256": "17dd4610f425967c5789b5b11b84b72cd5ace064af6d349f3626e178401c1257",
+   "consultado_utc": "2026-12-11T09:19:46.925117+00:00"
+  },
+  "DATOS_TABLA_31024__tv_260-391401__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31024?tv=260:391401&nult=1",
+   "http": 200,
+   "bytes": 256642,
+   "sha256": "ed4fcb44ad0db90aaec4364427d23ce47298daf4995806d019f306bbef884296",
+   "consultado_utc": "2026-12-11T09:19:48.347691+00:00"
+  },
+  "DATOS_TABLA_31016__tv_482-284048__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31016?tv=482:284048&nult=1",
+   "http": 200,
+   "bytes": 249506,
+   "sha256": "dccfe482de2a85026b75eca41cbd6ee119852ff8cd9ef8223907db4950ea540a",
+   "consultado_utc": "2026-12-11T09:19:49.767501+00:00"
+  },
+  "DATOS_TABLA_31016__tv_482-284052__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31016?tv=482:284052&nult=1",
+   "http": 200,
+   "bytes": 247486,
+   "sha256": "07f11d4d382aa60019079c11ba23ddddd39c76da9fa12dfd158deeb5e9071a08",
+   "consultado_utc": "2026-12-11T09:19:52.645988+00:00"
+  },
+  "DATOS_TABLA_69174__tv_18-451__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69174?tv=18:451&nult=1",
+   "http": 200,
+   "bytes": 576259,
+   "sha256": "4a5d295246ba153174be398bace74e1d77fce4f303f3ac1478fb4e206961a4bb",
+   "consultado_utc": "2026-12-11T09:19:55.513014+00:00"
+  },
+  "DATOS_TABLA_66717__tv_18-451__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/66717?tv=18:451&nult=1",
+   "http": 200,
+   "bytes": 1083513,
+   "sha256": "11da3475daad1e9e1d3b7f869a1dba2c9d4a63c920c12e9f6c50dba083b775e9",
+   "consultado_utc": "2026-12-11T09:19:58.913472+00:00"
+  },
+  "DATOS_TABLA_66719__tv_18-451__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/66719?tv=18:451&nult=1",
+   "http": 200,
+   "bytes": 1234524,
+   "sha256": "0bd6e824e31cc7f3b2bf86facc908fea2de3a08d2dc0494159186861370ebb67",
+   "consultado_utc": "2026-12-11T09:20:03.209274+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_360-15654__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=360:15654&nult=1",
+   "http": 200,
+   "bytes": 189264,
+   "sha256": "3f051894d939e1b3de99b6a79b8e8d12a9f1a41e965db03b415d45ca16e93333",
+   "consultado_utc": "2026-12-11T09:20:07.614175+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_360-15655__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=360:15655&nult=1",
+   "http": 200,
+   "bytes": 189165,
+   "sha256": "35c95775b2347bfa987973cc1d0daea2948a7090681b4e048df61577b6d218a8",
+   "consultado_utc": "2026-12-11T09:20:10.367785+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_360-15656__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=360:15656&nult=1",
+   "http": 200,
+   "bytes": 189021,
+   "sha256": "58232527b4ebc7f249aaed2feb0b4de88f33e99c7a86858efde95d2216624905",
+   "consultado_utc": "2026-12-11T09:20:13.092431+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_360-15070__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=360:15070&nult=1",
+   "http": 200,
+   "bytes": 188632,
+   "sha256": "afbe433c3f109e77500c371158a0a3a1688bfb7ee5a93cd8526d61fe187dc410",
+   "consultado_utc": "2026-12-11T09:20:14.415004+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_357-15071__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=357:15071&nult=1",
+   "http": 200,
+   "bytes": 188548,
+   "sha256": "3c53eb7f81aec677c5143a83eedc174b29c20ceb87f9d92d9da4bf6284e5d854",
+   "consultado_utc": "2026-12-11T09:20:15.670497+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_360-15665__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=360:15665&nult=1",
+   "http": 200,
+   "bytes": 189562,
+   "sha256": "1e2ac5a47d1251c131738084c4e69065d8e5ab5aa3aae3858821df7524c47111",
+   "consultado_utc": "2026-12-11T09:20:17.047178+00:00"
+  },
+  "DATOS_TABLA_69177__tv_18-451__tv_360-15661__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69177?tv=18:451&tv=360:15661&nult=1",
+   "http": 200,
+   "bytes": 189563,
+   "sha256": "dff14e04b1207a61428829d2ff7230593e49116af21b8e34e7ff3e0595aaf9ab",
+   "consultado_utc": "2026-12-11T09:20:18.357299+00:00"
+  },
+  "DATOS_TABLA_2870__tip_AM": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2870?tip=AM",
+   "http": 200,
+   "bytes": 2662047,
+   "sha256": "7224e16e954cde2e25e4c68d079e95c365ab6a4d380a0e936a9d172691c2e6a1",
+   "consultado_utc": "2026-12-11T09:20:19.615373+00:00"
+  },
+  "GRUPOS_TABLA_2881": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/2881",
+   "http": 200,
+   "bytes": 78,
+   "sha256": "74d102e5f776afd4ce655591d12731a51f97b1144b821f105260e9f5424ef3ad",
+   "consultado_utc": "2026-12-11T09:20:25.275386+00:00"
+  },
+  "VALORES_GRUPOSTABLA_2881_28485": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/VALORES_GRUPOSTABLA/2881/28485",
+   "http": 200,
+   "bytes": 19929,
+   "sha256": "e384e66eca56c3b4051cbc343a0959320fa29bebe63323889d713b0886befdbc",
+   "consultado_utc": "2026-12-11T09:20:26.399631+00:00"
+  },
+  "GRUPOS_TABLA_31105": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/31105",
+   "http": 200,
+   "bytes": 111,
+   "sha256": "51ee51c1ec5b2753dc08192197444011f70e3105d56203c21c45276f7a30c4ea",
+   "consultado_utc": "2026-12-11T09:20:27.715867+00:00"
+  },
+  "VALORES_GRUPOSTABLA_31105_91666": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/VALORES_GRUPOSTABLA/31105/91666",
+   "http": 200,
+   "bytes": 623493,
+   "sha256": "d27db7bb548d046b8a5afbb2a848589079896e62d89ec3f90c23663834c69c28",
+   "consultado_utc": "2026-12-11T09:20:28.951831+00:00"
+  },
+  "GRUPOS_TABLA_69210": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/69210",
+   "http": 200,
+   "bytes": 157,
+   "sha256": "85806fe033e009105660499d4bab8f41ea7714e1f277bf207e16d53e30aab397",
+   "consultado_utc": "2026-12-11T09:20:34.977889+00:00"
+  },
+  "VALORES_GRUPOSTABLA_69210_143790": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/VALORES_GRUPOSTABLA/69210/143790",
+   "http": 200,
+   "bytes": 595163,
+   "sha256": "28ed199c06ea9c526f576e32ca5727a99203e679004a4ce1cda5d14bb731bfc4",
+   "consultado_utc": "2026-12-11T09:20:36.285333+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-17338__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:17338&nult=1",
+   "http": 200,
+   "bytes": 1149251,
+   "sha256": "cd1317ca3251f8b7ca699243ae173c9745596358d5553e4c7f7130cd3008a272",
+   "consultado_utc": "2026-12-11T09:20:41.826504+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-274520__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:274520&nult=1",
+   "http": 200,
+   "bytes": 1235177,
+   "sha256": "f6fc2d7f30e16c5b645d4799e4501e399d754fe7b3f03a488a583e3aebdda2e7",
+   "consultado_utc": "2026-12-11T09:20:44.799356+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-366830__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:366830&nult=1",
+   "http": 200,
+   "bytes": 1309957,
+   "sha256": "a1faf2bb4b8aad103c0677979d7e07626bf62c0429facc94c585de829d8d4d6d",
+   "consultado_utc": "2026-12-11T09:20:49.046831+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-366831__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:366831&nult=1",
+   "http": 200,
+   "bytes": 1314822,
+   "sha256": "c20bfdd32cff8bd4f3984752ec145264a2f1c11638cb16adb069f440f8d4bd74",
+   "consultado_utc": "2026-12-11T09:20:52.060573+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-366832__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:366832&nult=1",
+   "http": 200,
+   "bytes": 1200176,
+   "sha256": "fb483e57e3ba8633ba23cd520eaa0f84657d3b201b4cb24d801e0120cb549d97",
+   "consultado_utc": "2026-12-11T09:20:56.696311+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-366833__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:366833&nult=1",
+   "http": 200,
+   "bytes": 1275182,
+   "sha256": "330194f37d1ccfa20c072c726ab02a8d7fcd3630ce1b51eb77288dfa0eee3106",
+   "consultado_utc": "2026-12-11T09:20:59.483889+00:00"
+  },
+  "DATOS_TABLA_31105__tv_260-391401__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31105?tv=260:391401&nult=1",
+   "http": 200,
+   "bytes": 1270254,
+   "sha256": "f27180c5e33c0c5255d27215a888ef31066f7068a6c23a3df6b51b111af8983e",
+   "consultado_utc": "2026-12-11T09:21:04.056497+00:00"
+  },
+  "DATOS_TABLA_31097__tv_482-284048__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31097?tv=482:284048&nult=1",
+   "http": 200,
+   "bytes": 1259145,
+   "sha256": "2b8713d02772be820947cca0c10f5f4d1413b4dfcd71135f72e7b95d75a437f6",
+   "consultado_utc": "2026-12-11T09:21:06.953994+00:00"
+  },
+  "DATOS_TABLA_31097__tv_482-284052__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31097?tv=482:284052&nult=1",
+   "http": 200,
+   "bytes": 1251018,
+   "sha256": "6b107db0a9641597b64e05386a37d06c868ed293bd804c42e90127699f1b9c87",
+   "consultado_utc": "2026-12-11T09:21:11.453581+00:00"
+  },
+  "DATOS_TABLA_69210__tv_18-451__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69210?tv=18:451&nult=1",
+   "http": 200,
+   "bytes": 3633424,
+   "sha256": "2b198c432ee7711989ccf5597632278ffb72032277f67bc2774adc67bca9545a",
+   "consultado_utc": "2026-12-11T09:21:14.362645+00:00"
+  },
+  "DATOS_TABLA_66753__tv_18-451__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/66753?tv=18:451&nult=1",
+   "http": 200,
+   "bytes": 6744959,
+   "sha256": "c597b2a0f821cc65588a8dbd8432cb96e19e0fcc3c7d27e04fa26c2e08aae431",
+   "consultado_utc": "2026-12-11T09:21:24.412830+00:00"
+  },
+  "DATOS_TABLA_66755__tv_18-451__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/66755?tv=18:451&nult=1",
+   "http": 200,
+   "bytes": 7692880,
+   "sha256": "d0f69a730355aabd7e9d1a10c0407fea0639a67b3621a068ee327efe4b9afa38",
+   "consultado_utc": "2026-12-11T09:21:38.993309+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_360-15654__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=360:15654&nult=1",
+   "http": 200,
+   "bytes": 1193060,
+   "sha256": "5b9af2ffb9ee7b5b952d448bef81dc105af582374670e7fe77ffa43d8ab52dd4",
+   "consultado_utc": "2026-12-11T09:21:55.051282+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_360-15655__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=360:15655&nult=1",
+   "http": 200,
+   "bytes": 1192549,
+   "sha256": "a6f044579d54277cafed0ec4e4b6a545709664dae5e8333a867239b170425433",
+   "consultado_utc": "2026-12-11T09:23:43.678948+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_360-15656__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=360:15656&nult=1",
+   "http": 200,
+   "bytes": 1191567,
+   "sha256": "bbffa755f17131cc1cc1f86d5e9c294aaa4a26c040aa3ea4d203ece228e6ca21",
+   "consultado_utc": "2026-12-11T09:24:33.860138+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_360-15070__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=360:15070&nult=1",
+   "http": 200,
+   "bytes": 1188856,
+   "sha256": "a9b9a35cfb038c2d5b9dcc5cf95c4fac811f83e7066ea15e3588a81f156acafc",
+   "consultado_utc": "2026-12-11T09:25:09.834107+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_357-15071__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=357:15071&nult=1",
+   "http": 200,
+   "bytes": 1188286,
+   "sha256": "e9caa34a7f00498e8c4e868d0b057b1735662d0f2387c9577a7bcf9adf1f01e4",
+   "consultado_utc": "2026-12-11T09:25:42.570161+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_360-15665__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=360:15665&nult=1",
+   "http": 200,
+   "bytes": 1194506,
+   "sha256": "32b22910819832282b7d9980049c586fc6ad407dcfebf39b87e588567332cff3",
+   "consultado_utc": "2026-12-11T09:26:13.400667+00:00"
+  },
+  "DATOS_TABLA_69213__tv_18-451__tv_360-15661__nult_1": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/69213?tv=18:451&tv=360:15661&nult=1",
+   "http": 200,
+   "bytes": 1194687,
+   "sha256": "cdd05c309c951f17507af665e459113e278f0404d31731b30f16223e02edbbc1",
+   "consultado_utc": "2026-12-11T09:26:41.393824+00:00"
+  },
+  "DATOS_TABLA_2881__tip_AM": {
+   "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2881?tip=AM",
+   "http": 200,
+   "bytes": 2170320,
+   "sha256": "dd65beb6772be9b83870d8f3b593d7964c11f46b03c3728a86aeea53f3bc6e7d",
+   "consultado_utc": "2026-12-11T09:27:04.544513+00:00"
+  }
+ },
+ "secciones": {},
+ "provincias": {
+  "17": {
+   "censo_anio": 2026
+  },
+  "28": {
+   "censo_anio": 2026
+  }
+ },
+ "errores": [
+  {
+   "url": "https://www.ine.es/geoserver/ogc/features/v1/collections",
+   "error": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))"
+  }
+ ]
+}
